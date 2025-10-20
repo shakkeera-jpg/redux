@@ -18,10 +18,13 @@ function reducer(state=initialState,action){
 
 const store=createStore (reducer)
 
-store.subscribe(()=>{
+const unsubscribe=store.subscribe(()=>{
     console.log("state changed: ",store.getState() );
 })
 
 store.dispatch({type:"increment"})
 store.dispatch({type:"increment"})
 store.dispatch({type:"decrement"})
+
+unsubscribe()
+
